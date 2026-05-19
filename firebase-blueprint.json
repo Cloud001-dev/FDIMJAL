@@ -1,0 +1,155 @@
+{
+  "entities": {
+    "User": {
+      "title": "User",
+      "description": "A church member, unit head, or pastor.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string" },
+        "email": { "type": "string" },
+        "displayName": { "type": "string" },
+        "role": { "type": "string", "enum": ["MEMBER", "UNIT_HEAD", "PASTOR"] },
+        "units": { "type": "array", "description": "List of unit IDs the user belongs to" },
+        "growthStreak": { "type": "integer" },
+        "lastActive": { "type": "string", "format": "date-time" },
+        "photoURL": { "type": "string" }
+      },
+      "required": ["uid", "email", "role"]
+    },
+    "Unit": {
+      "title": "Unit",
+      "description": "A church department (e.g., Choir, Media).",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "name": { "type": "string" },
+        "leaderId": { "type": "string" },
+        "description": { "type": "string" }
+      },
+      "required": ["id", "name", "leaderId"]
+    },
+    "Attendance": {
+      "title": "Attendance",
+      "description": "Weekly attendance for a specific unit.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "unitId": { "type": "string" },
+        "date": { "type": "string", "format": "date" },
+        "memberIds": { "type": "array" },
+        "recordedBy": { "type": "string" }
+      },
+      "required": ["unitId", "date", "memberIds"]
+    },
+    "Prayer": {
+      "title": "Prayer",
+      "description": "A personal prayer request or log.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "userId": { "type": "string" },
+        "content": { "type": "string" },
+        "status": { "type": "string", "enum": ["active", "answered"] },
+        "category": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "answeredAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "content", "status"]
+    },
+    "JournalEntry": {
+      "title": "Journal Entry",
+      "description": "Private prophetic words or reflections.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "userId": { "type": "string" },
+        "content": { "type": "string" },
+        "type": { "type": "string", "enum": ["prophecy", "reflection", "prayer_point"] },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "content", "type"]
+    },
+    "Sermon": {
+      "title": "Sermon",
+      "description": "Audio message uploaded by the pastor.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "title": { "type": "string" },
+        "audioUrl": { "type": "string" },
+        "description": { "type": "string" },
+        "tags": { "type": "array" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["title", "audioUrl"]
+    },
+    "Event": {
+      "title": "Event",
+      "description": "Church activity or conference.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "title": { "type": "string" },
+        "date": { "type": "string", "format": "date-time" },
+        "location": { "type": "string" },
+        "imageUrl": { "type": "string" },
+        "description": { "type": "string" }
+      },
+      "required": ["title", "date"]
+    },
+    "Message": {
+      "title": "Message",
+      "description": "Direct message between pastor and member.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "senderId": { "type": "string" },
+        "receiverId": { "type": "string" },
+        "content": { "type": "string" },
+        "read": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["senderId", "receiverId", "content"]
+    },
+    "CareLog": {
+      "title": "Care Log",
+      "description": "Notes by unit heads about members.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "memberId": { "type": "string" },
+        "unitId": { "type": "string" },
+        "note": { "type": "string" },
+        "escalatedToPastor": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["memberId", "unitId", "note"]
+    },
+    "BibleActivity": {
+      "title": "Bible Activity",
+      "description": "Tracking what the user reads.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "book": { "type": "string" },
+        "chapter": { "type": "integer" },
+        "verses": { "type": "array" },
+        "highlights": { "type": "array" },
+        "timestamp": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "book", "chapter"]
+    }
+  },
+  "firestore": {
+    "users": { "schema": "User", "description": "User profiles" },
+    "units": { "schema": "Unit", "description": "Church units" },
+    "attendance": { "schema": "Attendance", "description": "Unit attendance logs" },
+    "prayers": { "schema": "Prayer", "description": "User prayers" },
+    "journals": { "schema": "JournalEntry", "description": "User private journals" },
+    "sermons": { "schema": "Sermon", "description": "Sermon library" },
+    "events": { "schema": "Event", "description": "Church events" },
+    "messages": { "schema": "Message", "description": "Pastoral chats" },
+    "careLogs": { "schema": "CareLog", "description": "Unit leadership care notes" },
+    "bibleActivity": { "schema": "BibleActivity", "description": "Scripture reading tracking" }
+  }
+}

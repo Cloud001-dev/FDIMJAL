@@ -1,0 +1,6 @@
+{
+  "name": "FDIM Digital Companion",
+  "description": "Spiritual growth tracker, Bible engine, and leadership suite for The Father’s Delight International Ministry, Jalingo.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
